@@ -1,0 +1,10 @@
+UPLOAD ALL OF THESE:
+index.html
+manifest.json
+service-worker.js
+README.md
+css/
+js/
+assets/
+
+Do not upload only index.html. The folders are required.

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#10131a" />
+  <meta name="description" content="Michael's personal mobile Pro Hub" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml" />
+  <title>Michael's Personal Pro Hub</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <div class="effect-layer" id="effectLayer"></div>
+  
+  <nav class="tablet-sidebar" aria-label="Tablet navigation">
+    <div class="side-logo">⚡</div>
+    <button class="nav-btn active" data-target="home"><span class="nicon">🏠</span><span>Home</span></button>
+    <button class="nav-btn" data-target="entertainment"><span class="nicon">🎬</span><span>Watch</span></button>
+    <button class="nav-btn" data-target="sports"><span class="nicon">🏀</span><span>Sports</span></button>
+    <button class="nav-btn" data-target="health"><span class="nicon">💪</span><span>Health</span></button>
+    <button class="nav-btn" data-target="work"><span class="nicon">💼</span><span>Work Links</span></button>
+    <button class="nav-btn" data-target="more"><span class="nicon">⚙️</span><span>Settings</span></button>
+  </nav>
+
+  <main class="app">
+    <div class="topbar">
+      <div class="greeting">
+        <h1 id="greeting">Good morning</h1>
+        <p>Your personal entertainment, sports, health, and AI hub</p>
+      </div>
+      <button class="icon-btn" id="installBtn" title="Install app">⬇️</button>
+    </div>
+
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <h2 id="welcomeHeading">Welcome back</h2>
+          <p>Entertainment, sports, health, classes, projects, and everyday shortcuts—organized for your phone.</p>
+        </div>
+        <div class="clock">
+          <div class="time" id="clockTime">--:--</div>
+          <div class="date" id="clockDate">Loading...</div>
+        </div>
+      </div>
+    </section>
+    <section class="important-updates card"><div class="important-header"><div><h3>📌 Important Updates</h3><p>Appointments, game nights, deliveries, deadlines, or anything you do not want to miss.</p></div><button class="btn primary" onclick="openUpdateComposer()">Add Update</button></div><div id="importantUpdatesList" class="important-list"></div></section>
+
+    <section id="home" class="section active">
+      <div class="section-title"><h2>Favorites</h2><span>One-tap access</span></div>
+      <div class="quick-grid">
+        <a class="quick-link" href="https://www.youtube.com/" target="_blank"><span class="emoji">▶️</span><strong>YouTube</strong></a>
+        <a class="quick-link" href="https://music.youtube.com/" target="_blank"><span class="emoji">🎵</span><strong>YouTube Music</strong></a>
+        <a class="quick-link" href="https://www.crunchyroll.com/" target="_blank"><span class="emoji">🍥</span><strong>Crunchyroll</strong></a>
+        <a class="quick-link" href="https://www.netflix.com/" target="_blank"><span class="emoji">🎬</span><strong>Netflix</strong></a>
+        <a class="quick-link" href="https://chatgpt.com/" target="_blank"><span class="emoji">🤖</span><strong>ChatGPT</strong></a>
+        <a class="quick-link" href="https://mail.google.com/" target="_blank"><span class="emoji">✉️</span><strong>Gmail</strong></a>
+      </div>
+
+      
+      <div class="section-title"><h2>My Interests</h2><span>Chosen during setup</span></div>
+      <div class="card full">
+        <div id="personalInterestGrid" class="interest-grid"></div>
+      </div>
+
+      <div class="section-title"><h2>My Favorite Teams</h2><span>Quick access and score preferences</span></div>
+      <div class="card full">
+        <div id="favoriteTeamsGrid" class="interest-grid"></div>
+      </div>
+
+      <div class="section-title"><h2>Today</h2><span>Personal overview</span></div>
+      <div class="cards">
+
+        <div class="card full weather-card">
+          <div class="weather-head">
+            <div>
+              <h3>Local Weather</h3>
+              <p id="weatherLocationLabel">Choose a location or use your current location.</p>
+            </div>
+            <div class="weather-icon" id="weatherIcon">🌤️</div>
+          </div>
+          <div class="weather-current">
+            <div class="metric" id="weatherTemp">--°</div>
+            <div>
+              <strong id="weatherCondition">Weather not loaded</strong>
+              <p id="weatherDetails">Humidity, wind, and forecast will appear here.</p>
+            </div>
+          </div>
+          <div id="weatherForecast" class="forecast-row"></div>
+          <div class="action-row">
+            <input id="weatherLocationInput" placeholder="City, State or ZIP code" style="flex:1;min-width:180px" />
+            <button class="btn primary" onclick="loadWeatherBySearch()">Search Weather</button>
+            <button class="btn" onclick="loadWeatherFromDevice()">Use My Location</button>
+          </div>
+          <p class="tiny muted">Weather is supplied by Open-Meteo. Location is saved only on this device.</p>
+        </div>
+
+        <div class="card">
+          <h3>Continue Watching</h3>
+          <div id="continueWatchingHome" class="muted">Nothing saved yet.</div>
+          <div class="action-row"><button class="btn primary" onclick="showSection('entertainment')">Open Entertainment</button></div>
+        </div>
+
+        <div class="card">
+          <h3>Health Progress</h3>
+          <div class="metric" id="homeWeight">264 lb</div>
+          <p id="homeGoalText">Goal: 214 lb</p>
+          <div class="progress"><div id="homeProgress"></div></div>
+          <div class="action-row"><button class="btn good" onclick="showSection('health')">Log Progress</button></div>
+        </div>
+
+        <div class="card full">
+          <h3>Google Search</h3>
+          <form action="https://www.google.com/search" method="get" target="_blank" class="form-grid">
+            <input name="q" placeholder="Search Google..." />
+            <button class="btn primary" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="section-title"><h2>Quick Notes</h2><span>Saved on this device</span></div>
+      <div class="card">
+        <textarea id="quickNotes" rows="5" placeholder="Shopping list, reminders, show ideas, class notes..."></textarea>
+        <div class="action-row"><button class="btn primary" onclick="saveNotes()">Save Notes</button></div>
+      </div>
+    </section>
+
+    <section id="entertainment" class="section">
+      <div class="section-title"><h2>Entertainment Center</h2><span>Watch, listen, and relax</span></div>
+      <div class="quick-grid">
+        <a class="quick-link" href="https://www.youtube.com/" target="_blank"><span class="emoji">▶️</span><strong>YouTube</strong></a>
+        <a class="quick-link" href="https://music.youtube.com/" target="_blank"><span class="emoji">🎵</span><strong>YouTube Music</strong></a>
+        <a class="quick-link" href="https://www.crunchyroll.com/" target="_blank"><span class="emoji">🍥</span><strong>Crunchyroll</strong></a>
+        <a class="quick-link" href="https://www.netflix.com/" target="_blank"><span class="emoji">🎬</span><strong>Netflix</strong></a>
+      </div>
+
+      <div class="section-title"><h2>Continue Watching</h2><span>Your saved progress</span></div>
+      <div class="card">
+        <div class="form-grid">
+          <input id="watchTitle" placeholder="Show, movie, or video title" />
+          <select id="watchService">
+            <option>YouTube</option>
+            <option>YouTube Music</option>
+            <option>Crunchyroll</option>
+            <option>Netflix</option>
+            <option>Other</option>
+          </select>
+          <input id="watchProgress" placeholder="Example: Season 2, Episode 6" />
+          <input id="watchLink" placeholder="Optional watch link" />
+          <button class="btn primary" onclick="addWatchItem()">Add to Watchlist</button>
+        </div>
+        <div id="watchList" class="list"></div>
+      </div>
+
+      <div class="section-title"><h2>Music Shortcuts</h2><span>Paste playlist links</span></div>
+      <div class="cards">
+        <div class="card">
+          <h3>Workout Playlist</h3>
+          <input id="workoutPlaylist" placeholder="Paste YouTube Music link" />
+          <div class="action-row">
+            <button class="btn" onclick="savePlaylist('workoutPlaylist')">Save</button>
+            <button class="btn primary" onclick="openSavedLink('workoutPlaylist')">Open</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Driving Playlist</h3>
+          <input id="drivingPlaylist" placeholder="Paste YouTube Music link" />
+          <div class="action-row">
+            <button class="btn" onclick="savePlaylist('drivingPlaylist')">Save</button>
+            <button class="btn primary" onclick="openSavedLink('drivingPlaylist')">Open</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sports" class="section">
+      <div class="section-title"><h2>Sports Hub</h2><span>Your teams</span></div>
+      <div class="cards three">
+        <a class="card" href="https://www.nba.com/thunder/" target="_blank" style="text-decoration:none;color:inherit">
+          <h3>⚡ OKC Thunder</h3><p>Schedule, scores, standings, and news.</p>
+        </a>
+        <a class="card" href="https://soonersports.com/" target="_blank" style="text-decoration:none;color:inherit">
+          <h3>🔴 Oklahoma Sooners</h3><p>Football, basketball, and athletics.</p>
+        </a>
+        <a class="card" href="https://okstate.com/" target="_blank" style="text-decoration:none;color:inherit">
+          <h3>🟠 Oklahoma State</h3><p>Football, basketball, and athletics.</p>
+        </a>
+      </div>
+
+      
+      <div class="section-title"><h2>Live Scoreboards</h2><span>NBA, NFL, and college football</span></div><div class="card full"><div class="score-tabs"><button class="btn primary score-tab" onclick="selectScoreLeague('nba',this)">NBA</button><button class="btn score-tab" onclick="selectScoreLeague('nfl',this)">NFL</button><button class="btn score-tab" onclick="selectScoreLeague('college-football',this)">College Football</button></div><div class="sports-controls"><button class="btn" onclick="changeScoreDate(-1)">Previous Day</button><strong id="scoreDateLabel"></strong><button class="btn" onclick="changeScoreDate(1)">Next Day</button><button class="btn primary" onclick="loadLiveScores()">Refresh</button></div><div id="liveScoresStatus" class="muted">Loading scores…</div><div id="liveScoresList" class="score-grid"></div><p class="tiny muted">Scores use ESPN public website data. Availability may change because this is not a supported developer API.</p></div>
+      <div class="section-title"><h2>Game Notes</h2><span>Saved locally</span></div>
+      <div class="card">
+        <textarea id="sportsNotes" rows="6" placeholder="Upcoming games, scores, TV channels, or players to watch..."></textarea>
+        <div class="action-row"><button class="btn primary" onclick="saveField('sportsNotes')">Save</button></div>
+      </div>
+    </section>
+
+    <section id="health" class="section">
+      <div class="section-title"><h2>Health Center</h2><span>Christmas goal tracker</span></div>
+      <div class="cards">
+        <div class="card">
+          <h3>Current Weight</h3>
+          <div class="metric" id="currentWeightDisplay">264 lb</div>
+          <p>Starting weight: 264 lb</p>
+        </div>
+        <div class="card">
+          <h3>Goal Weight</h3>
+          <div class="metric">214 lb</div>
+          <p>Goal date: Christmas 2026</p>
+        </div>
+        <div class="card full">
+          <h3>Log Weight</h3>
+          <div class="form-grid">
+            <input id="weightInput" type="number" step="0.1" placeholder="Enter current weight" />
+            <button class="btn good" onclick="logWeight()">Save Weigh-In</button>
+          </div>
+          <div class="progress"><div id="healthProgress"></div></div>
+          <p id="healthProgressText" style="margin-top:9px"></p>
+        </div>
+      </div>
+
+      <div class="section-title"><h2>Daily Tracker</h2><span>Simple check-in</span></div>
+      <div class="cards">
+        <div class="card"><h3>Water</h3><input id="water" type="number" placeholder="Ounces today" /><div class="action-row"><button class="btn" onclick="saveField('water')">Save</button></div></div>
+        <div class="card"><h3>Protein</h3><input id="protein" type="number" placeholder="Grams today" /><div class="action-row"><button class="btn" onclick="saveField('protein')">Save</button></div></div>
+        <div class="card"><h3>Workout</h3><input id="workout" placeholder="Treadmill, rower, walk..." /><div class="action-row"><button class="btn" onclick="saveField('workout')">Save</button></div></div>
+        <div class="card"><h3>Calories</h3><input id="calories" type="number" placeholder="Calories today" /><div class="action-row"><button class="btn" onclick="saveField('calories')">Save</button></div></div>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="section-title"><h2>Work Links</h2><span>Available when you need them</span></div>
+      <div class="quick-grid">
+        <a class="quick-link" href="https://canvas.instructure.com/" target="_blank"><span class="emoji">📚</span><strong>Canvas</strong></a>
+        <a class="quick-link" href="https://mail.google.com/" target="_blank"><span class="emoji">✉️</span><strong>Gmail</strong></a>
+        <a class="quick-link" href="https://drive.google.com/" target="_blank"><span class="emoji">📁</span><strong>Drive</strong></a>
+        <a class="quick-link" href="https://github.com/" target="_blank"><span class="emoji">💻</span><strong>GitHub</strong></a>
+      </div>
+
+      <div class="section-title"><h2>Current Classes</h2><span>Edit these in Settings</span></div>
+      <div class="card" id="classSchedule"></div>
+
+      <div class="section-title"><h2>Teaching Tools</h2><span>Your projects</span></div>
+      <div class="cards">
+        <div class="card"><h3>Interactive Labs</h3><p>Keep direct links to your newest student and instructor versions.</p><div class="action-row"><button class="btn" onclick="openLinkManager('labs')">Manage Links</button></div></div>
+        <div class="card"><h3>PLC & HMI</h3><p>Open your simulator and ladder-logic projects.</p><div class="action-row"><button class="btn" onclick="openLinkManager('plc')">Manage Links</button></div></div>
+        <div class="card"><h3>Hydraulics</h3><p>Open the six-lab hydraulic simulator project.</p><div class="action-row"><button class="btn" onclick="openLinkManager('hydraulics')">Manage Links</button></div></div>
+        <div class="card"><h3>ABET</h3><p>Quick access to your assessment and evidence folders.</p><div class="action-row"><button class="btn" onclick="openLinkManager('abet')">Manage Links</button></div></div>
+      </div>
+      <div id="workLinks" class="list"></div>
+    </section>
+
+    <section id="more" class="section">
+
+      <div class="cards">
+        <div class="card full">
+          <h3>Semester & Class Settings</h3>
+          <p>Add, edit, reorder, or remove classes whenever the semester changes.</p>
+          <div class="form-grid" style="margin-top:12px">
+            <input id="semesterName" placeholder="Semester name, example: Fall 2026" />
+            <input id="classTimeInput" placeholder="Class time, example: 10:05 AM" />
+            <input id="classNameInput" placeholder="Course name and ETDE number" />
+            <input id="classLocationInput" placeholder="Room or delivery method" />
+            <button class="btn primary" onclick="addClassFromSettings()">Add Class</button>
+          </div>
+          <div id="settingsClassList" class="list"></div>
+          <div class="action-row">
+            <button class="btn" onclick="saveSemesterName()">Save Semester Name</button>
+            <button class="btn danger" onclick="resetClasses()">Reset Classes</button>
+          </div>
+        </div>
+
+        <div class="card full">
+          <h3>Weather Settings</h3>
+          <p>Choose the weather location shown on the Home screen.</p>
+          <div class="form-grid" style="margin-top:12px">
+            <input id="settingsWeatherLocation" placeholder="City, State or ZIP code" />
+            <button class="btn primary" onclick="saveWeatherFromSettings()">Save Weather Location</button>
+            <button class="btn" onclick="loadWeatherFromDevice()">Use Current Device Location</button>
+          </div>
+        </div>
+      <div class="section-title"><h2>Settings</h2><span>Customize classes, weather, interests, and appearance</span></div>
+      <div class="cards">
+        <div class="card">
+          <h3>AI Center</h3>
+          <div class="action-row">
+            <a class="btn" href="https://chatgpt.com/" target="_blank">ChatGPT</a>
+            <a class="btn" href="https://claude.ai/" target="_blank">Claude</a>
+            <a class="btn" href="https://gemini.google.com/" target="_blank">Gemini</a>
+            <a class="btn" href="https://notebooklm.google.com/" target="_blank">NotebookLM</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Shopping</h3>
+          <textarea id="shoppingNotes" rows="5" placeholder="Amazon wishlist, devices, accessories, supplies..."></textarea>
+          <div class="action-row"><button class="btn primary" onclick="saveField('shoppingNotes')">Save</button></div>
+        </div>
+        
+        
+        <div class="card full"><h3>Pen Notebook</h3><p>Write with your phone or tablet pen. Pressure support is used when available.</p><div class="pen-toolbar"><label>Ink <input id="penColor" type="color" value="#7cb5ff"></label><label>Size <input id="penSize" type="range" min="1" max="18" value="4"></label><button class="btn" onclick="setPenMode('draw')">✍️ Draw</button><button class="btn" onclick="setPenMode('erase')">🧽 Erase</button><button class="btn danger" onclick="clearPenCanvas()">Clear</button></div><div class="pen-canvas-wrap"><canvas id="penCanvas"></canvas></div><textarea id="typedNote" rows="5" placeholder="Type extra text to include with this note..."></textarea><div class="action-row"><button class="btn primary" onclick="savePenNote()">Save on Device</button><button class="btn" onclick="shareNoteToKeep()">Send to Google Keep</button><button class="btn" onclick="downloadPenNote()">Save Drawing as PNG</button></div><p class="tiny muted">Send to Google Keep opens Android's share menu. Select Keep.</p></div>
+        <div class="card full"><h3>Gmail Inbox</h3><p>Connect Gmail with Google's permission screen. The Hub requests read-only access.</p><div class="form-grid"><input id="gmailClientId" placeholder="Google OAuth Web Client ID"><div class="action-row"><button class="btn primary" onclick="connectGmail()">Connect Gmail</button><button class="btn" onclick="refreshGmail()">Refresh Inbox</button><button class="btn danger" onclick="disconnectGmail()">Disconnect</button></div></div><div id="gmailStatus" class="muted">Not connected.</div><div id="gmailMessages" class="list"></div><details><summary>One-time Gmail setup</summary><p class="tiny muted">Enable Gmail API in Google Cloud, create a Web OAuth client, add your GitHub Pages URL as an authorized JavaScript origin, and paste the client ID above. Never add a client secret.</p></details></div>
+        
+        <div class="card full">
+          <h3>Personal Profile</h3>
+          <p>Change the name, interests, favorite teams, apps, and dashboard preferences at any time.</p>
+          <div class="action-row">
+            <button class="btn primary" onclick="openOnboarding(true)">Edit My Profile</button>
+            <button class="btn" onclick="exportProfile()">Export Profile</button>
+            <button class="btn" onclick="document.getElementById('profileImport').click()">Import Profile</button>
+            <input id="profileImport" type="file" accept=".json" hidden onchange="importProfile(event)" />
+            <button class="btn danger" onclick="resetPersonalization()">Start Over</button>
+          </div>
+        </div>
+
+        <div class="card full">
+          <h3>Wallpaper & Theme</h3>
+          <p>Choose a preset, upload your own photo, and adjust the look of the entire Pro Hub.</p>
+
+          <div class="section-title"><h2>Wallpaper Presets</h2><span>Tap to preview</span></div>
+          <div class="wallpaper-preview-grid" id="wallpaperGrid"></div>
+
+          <div class="section-title"><h2>Your Own Photo</h2><span>Stored on this device</span></div>
+          <div class="action-row">
+            <label class="btn primary">Choose Wallpaper<input type="file" id="wallpaperFile" accept="image/*" hidden /></label>
+            <button class="btn" onclick="clearCustomWallpaper()">Remove Custom</button>
+          </div>
+
+          <div class="range-wrap">
+            <label for="wallpaperBrightness">Wallpaper brightness</label>
+            <input id="wallpaperBrightness" type="range" min="25" max="100" value="72" />
+          </div>
+          <div class="range-wrap">
+            <label for="wallpaperBlur">Wallpaper blur</label>
+            <input id="wallpaperBlur" type="range" min="0" max="20" value="0" />
+          </div>
+
+          <div class="section-title"><h2>Accent Color</h2><span>Buttons and highlights</span></div>
+          <select id="accentSelect" onchange="setAccent(this.value)">
+            <option value="#7cb5ff">Blue</option>
+            <option value="#7ee2a8">Green</option>
+            <option value="#b48cff">Purple</option>
+            <option value="#ffad66">Orange</option>
+            <option value="#ff7d7d">Red</option>
+            <option value="#ffffff">White</option>
+          </select>
+
+          <div class="section-title"><h2>Display Style</h2><span>Choose a visual mode</span></div>
+          <div class="theme-row">
+            <button class="theme-btn" onclick="setDisplayMode('dark')">🌙 Dark</button>
+            <button class="theme-btn" onclick="setDisplayMode('oled')">⚫ OLED</button>
+            <button class="theme-btn" onclick="setDisplayMode('glass')">🪟 Glass</button>
+            <button class="theme-btn" onclick="setDisplayMode('light')">☀️ Light</button>
+          </div>
+
+          <div class="section-title"><h2>Theme Packs</h2><span>One-tap setup</span></div>
+          <div class="theme-row">
+            <button class="theme-btn" onclick="applyThemePack('thunder')">⚡ Thunder</button>
+            <button class="theme-btn" onclick="applyThemePack('anime')">🍥 Anime</button>
+            <button class="theme-btn" onclick="applyThemePack('gaming')">🎮 Gaming</button>
+            <button class="theme-btn" onclick="applyThemePack('industrial')">⚙️ Industrial</button>
+          </div>
+
+          <div class="section-title"><h2>Live Effect</h2><span>Subtle motion</span></div>
+          <select id="effectSelect" onchange="setLiveEffect(this.value)">
+            <option value="none">None</option>
+            <option value="stars">Moving Stars</option>
+            <option value="rain">Light Rain</option>
+          </select>
+
+          <div class="action-row">
+            <button class="btn" onclick="toggleAutoWallpaper()">Automatic Day/Night</button>
+          </div>
+        </div>
+
+        <div class="card full">
+          <h3>Settings & Backup</h3>
+          <p>All entries are stored on this device. Export a backup before replacing your phone or clearing browser data.</p>
+          <div class="action-row">
+            <button class="btn primary" onclick="exportBackup()">Export Backup</button>
+            <label class="btn">Import Backup<input type="file" id="importFile" accept=".json" hidden /></label>
+            <button class="btn danger" onclick="resetHub()">Reset Hub</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-target="home"><span class="nicon">🏠</span><span>Home</span></button>
+    <button class="nav-btn" data-target="entertainment"><span class="nicon">🎬</span><span>Entertainment</span></button>
+    <button class="nav-btn" data-target="sports"><span class="nicon">🏀</span><span>Sports</span></button>
+    <button class="nav-btn" data-target="health"><span class="nicon">💪</span><span>Health</span></button>
+    <button class="nav-btn" data-target="work"><span class="nicon">💼</span><span>Work Links</span></button>
+    <button class="nav-btn" data-target="more"><span class="nicon">⚙️</span><span>Settings</span></button>
+  </nav>
+
+  <div class="modal" id="linkModal">
+    <div class="modal-card">
+      <h2 style="margin-top:0">Add Project Link</h2>
+      <div class="form-grid">
+        <input id="linkCategory" readonly />
+        <input id="linkName" placeholder="Link name" />
+        <input id="linkUrl" placeholder="https://..." />
+        <button class="btn primary" onclick="saveProjectLink()">Save Link</button>
+        <button class="btn" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="js/app.js" defer></script>
+
+  <div class="modal" id="updateModal"><div class="modal-card"><h2>Add Important Update</h2><div class="form-grid"><input id="updateTitleInput" placeholder="Update title"><textarea id="updateDetailInput" rows="4" placeholder="Details"></textarea><input id="updateDateInput" type="datetime-local"><select id="updatePriorityInput"><option value="normal">Normal</option><option value="important">Important</option><option value="urgent">Urgent</option></select><button class="btn primary" onclick="saveImportantUpdate()">Save Update</button><button class="btn" onclick="closeUpdateComposer()">Cancel</button></div></div></div>
+
+  <div class="modal onboarding-modal" id="onboardingModal">
+    <div class="modal-card onboarding-card">
+      <div class="wizard-progress"><div id="wizardProgressBar"></div></div>
+
+      <div class="wizard-step active" data-step="1">
+        <h2>Welcome to Personal Pro Hub</h2>
+        <p>Let’s personalize the app for you. You can change everything later in Settings.</p>
+        <label>Your first name</label>
+        <input id="profileNameInput" placeholder="First name" autocomplete="given-name" />
+        <label>What would you like the app to call you?</label>
+        <input id="profileDisplayNameInput" placeholder="Display name or nickname" />
+      </div>
+
+      <div class="wizard-step" data-step="2">
+        <h2>Your Interests</h2>
+        <p>Select any that fit, then add your own.</p>
+        <div id="interestChoices" class="choice-grid"></div>
+        <div class="form-grid">
+          <input id="customInterestInput" placeholder="Add another interest" />
+          <button class="btn" onclick="addCustomWizardInterest()">Add Interest</button>
+        </div>
+        <div id="customInterestChips" class="chip-row"></div>
+      </div>
+
+      <div class="wizard-step" data-step="3">
+        <h2>Favorite Sports & Teams</h2>
+        <p>Add teams you follow for quick links and score preferences.</p>
+        <div class="form-grid">
+          <select id="teamLeagueInput">
+            <option>NBA</option><option>NFL</option><option>College Football</option>
+            <option>College Basketball</option><option>MLB</option><option>NHL</option><option>Other</option>
+          </select>
+          <input id="teamNameInput" placeholder="Team name" />
+          <button class="btn" onclick="addWizardTeam()">Add Team</button>
+        </div>
+        <div id="wizardTeamList" class="list"></div>
+      </div>
+
+      <div class="wizard-step" data-step="4">
+        <h2>Favorite Apps & Services</h2>
+        <p>Select the shortcuts you want on your Home screen.</p>
+        <div id="appChoices" class="choice-grid"></div>
+      </div>
+
+      <div class="wizard-step" data-step="5">
+        <h2>Weather & Dashboard</h2>
+        <label>Weather location</label>
+        <input id="profileWeatherInput" placeholder="City, State or ZIP code" />
+        <p class="tiny muted">You can also use device location later.</p>
+        <label>Which sections should appear?</label>
+        <div id="sectionChoices" class="choice-grid"></div>
+      </div>
+
+      <div class="wizard-step" data-step="6">
+        <h2>Ready to Go</h2>
+        <p>Your Personal Pro Hub will be built around your choices.</p>
+        <div id="profileSummary" class="profile-summary"></div>
+        <label class="check-line"><input id="saveProfileBackup" type="checkbox" checked /> Offer a profile backup download after setup</label>
+      </div>
+
+      <div class="wizard-actions">
+        <button class="btn" id="wizardBackBtn" onclick="wizardBack()">Back</button>
+        <button class="btn primary" id="wizardNextBtn" onclick="wizardNext()">Next</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
